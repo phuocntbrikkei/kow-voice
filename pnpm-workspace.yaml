@@ -1,0 +1,3 @@
+allowBuilds:
+  '@supersami/rn-foreground-service': true
+  unrs-resolver: false

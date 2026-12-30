@@ -1,0 +1,330 @@
+{
+  "format": 1,
+  "version": "2.0.0",
+  "channel": "ios-source-candidate",
+  "sourceDigest": "7ffb064a6dd957a71f9b39b6ca9769861336615f3ee83dd3c658c182a1dab490",
+  "nativeBuildVerified": false,
+  "deviceTestsVerified": false,
+  "files": [
+    {
+      "path": ".easignore",
+      "sha256": "c5e140b71f699f4e474c21fcfae97c39860f1a4350d6744e97735c6fecdb49e3",
+      "bytes": 317
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "451263727aabc3ccde3f335bc44e87b89273df48ded9d0c80a7f1fa9e256e75c",
+      "bytes": 494
+    },
+    {
+      "path": "App.js",
+      "sha256": "c33b96d5431f9453690be677a7a7baf591ad40792537d1505d0939a1f9f3f234",
+      "bytes": 49154
+    },
+    {
+      "path": "BAN-GIAO-IOS.md",
+      "sha256": "953adda9b47029988a8b5ebd72935c55f65c919de44fed9f45e96106cda00aa2",
+      "bytes": 6186
+    },
+    {
+      "path": "GIT-MERGE-HANDOFF.md",
+      "sha256": "0baee96184fddf6d1108d3a124b12f7eb64ef1d18c9497ebd8610f52e8c5423d",
+      "bytes": 2227
+    },
+    {
+      "path": "KOW-VOICE-2.0.md",
+      "sha256": "5a85bec1d75411f1eab707054886641ba35492d17ea21c97ed40f1baf9a5176e",
+      "bytes": 3668
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "fb3ca4a837f5779e83cef89b78253a8949cfb9429c340309f62d0465ec6610b4",
+      "bytes": 1106
+    },
+    {
+      "path": "MERGE-VALIDATION.md",
+      "sha256": "d2ba1002f24e7364aa08d0d7fb740fc37298e2816da590fa1dd071edf5569eb8",
+      "bytes": 1294
+    },
+    {
+      "path": "UPLOAD-GIT-VI.md",
+      "sha256": "5486f1f4914fb84ea24d30f56a13397cae2f888ef592b7915d9cbc91f14afc4f",
+      "bytes": 1533
+    },
+    {
+      "path": "VOICE-RECOVERY-1.0.9.md",
+      "sha256": "53d37aab1508a834bf2372cddcf95d9bcd6318a3becfa1feda28b149ec0a559b",
+      "bytes": 2591
+    },
+    {
+      "path": "VOICE-SIMPLE-ENTRY-1.1.0.md",
+      "sha256": "d6364a647af077cdb34f3d7c515c41b23306b5812b819cc94c1309884ec596c9",
+      "bytes": 2257
+    },
+    {
+      "path": "VoiceControls.js",
+      "sha256": "930b8fd93b880782485fa2c8c58970e853554f2c5ec6cc79497bcfcd92df4f95",
+      "bytes": 3811
+    },
+    {
+      "path": "app.json",
+      "sha256": "0cd76ae4f0bd25a31c518f5f10ab053f70e84c34451bc18069fdb0ad9a104958",
+      "bytes": 2319
+    },
+    {
+      "path": "assets/android-icon-background.png",
+      "sha256": "fb139c2dee362ebf2070e23b96da6fc0d43f8492de38b8af1fd7223e19b5861d",
+      "bytes": 17549
+    },
+    {
+      "path": "assets/android-icon-foreground.png",
+      "sha256": "9e3d0315a33c6799de601dd34cd8bf8cc3a8d16f3bf75592baec2ceb7240b391",
+      "bytes": 78796
+    },
+    {
+      "path": "assets/android-icon-monochrome.png",
+      "sha256": "6371fc2c12e33ad2215a86c281db3d682a81bebe7c957a842c13b8bf00cceb83",
+      "bytes": 4140
+    },
+    {
+      "path": "assets/favicon.png",
+      "sha256": "a4e030697a7571b3e95d31860e4da55d2f98e5e861e2b55e414f45a8556828ba",
+      "bytes": 1129
+    },
+    {
+      "path": "assets/icon.png",
+      "sha256": "426e882aa0d09a9ba0180a857ff74803567eb23cd15aecfa28e4fd25c3260b51",
+      "bytes": 1745757
+    },
+    {
+      "path": "assets/splash-icon.png",
+      "sha256": "a2bcc9a2a9ddccc4e77c3c8eae424d1c6bfa285dcc8988c402655a2a5a4526b1",
+      "bytes": 1937633
+    },
+    {
+      "path": "background.js",
+      "sha256": "ba1389cc7500056f8ac09cbeb7e8a5f59ff4146c9df580753905c6a3946c4b90",
+      "bytes": 3595
+    },
+    {
+      "path": "build-ipa.sh",
+      "sha256": "75477e7f876f8c2101f492bb850f21347c921586b47a67b7b804929b77783a8b",
+      "bytes": 7208
+    },
+    {
+      "path": "check-ios-mac.sh",
+      "sha256": "d4945d142f0b1514665292b2046218b80109cc9e68674a4c281e17e5782cf839",
+      "bytes": 1481
+    },
+    {
+      "path": "eas.json",
+      "sha256": "99749dd13164875fd5268742b79dbcc934cc9ebe7c298740689d4dca20612435",
+      "bytes": 787
+    },
+    {
+      "path": "eslint.config.cjs",
+      "sha256": "3fc8244f429fd807f3ad96d1f84d976d8e0d12df128a1871f115ffd8d0fae39e",
+      "bytes": 489
+    },
+    {
+      "path": "index.js",
+      "sha256": "5c157f4d44972d9c84415e1e4bda595b3abcd8cf733f8a9cd20935bec3eccc42",
+      "bytes": 307
+    },
+    {
+      "path": "ios-native.js",
+      "sha256": "28f3eb8c7b4da81b55440dc41eb8014c4421d6a56d5e5f30bab64d0ab4b9a604",
+      "bytes": 2360
+    },
+    {
+      "path": "ios-session-core.mjs",
+      "sha256": "443533e548d2c29c96061e6df08fd7715db3cd8c8f1b855af31023c4e33c79ac",
+      "bytes": 6442
+    },
+    {
+      "path": "package.json",
+      "sha256": "b220abd9065280ddfe6ce999016d23da04f7718b05710d6e36299d64fe7a2329",
+      "bytes": 1443
+    },
+    {
+      "path": "plugins/ios-launch/validate.cjs",
+      "sha256": "4bf0a2313e2ab372d484685346cdb470da257f8090f1465fa5ecc4c2fcc538ad",
+      "bytes": 7058
+    },
+    {
+      "path": "plugins/ios-voice-safety/KowSafetyLease.h",
+      "sha256": "92708d154e2b3870ab91e37f98f266c25ab86b2a23c1634cb9a229896a22bf61",
+      "bytes": 3160
+    },
+    {
+      "path": "plugins/ios-voice-safety/WebRTCModule+KowVoiceSafety.h",
+      "sha256": "bfe6cd5c93d176748f522e28751919b1aa33bf4397dbf1d20c1c640f833e1c25",
+      "bytes": 316
+    },
+    {
+      "path": "plugins/ios-voice-safety/WebRTCModule+KowVoiceSafety.m",
+      "sha256": "f659efb40671e03a9d439535288b7178df0d743628a49f898ffe3c977ec7a74b",
+      "bytes": 19058
+    },
+    {
+      "path": "plugins/voice-native/KowVoiceModule.java",
+      "sha256": "a08964c5bb1c96936ace7321f8ebff15b81e3e3d5169e776cf19ffdbb069a3db",
+      "bytes": 7086
+    },
+    {
+      "path": "plugins/voice-native/KowVoiceOverlay.java",
+      "sha256": "9e4a7425c6c8ddc983531840322ca716e5b25c147cbb59947421a64c78bb318e",
+      "bytes": 6269
+    },
+    {
+      "path": "plugins/voice-native/KowVoicePackage.java",
+      "sha256": "829a0734bb68fa331a0825d253901d474b75356f6823ebb4db11495da212beaa",
+      "bytes": 542
+    },
+    {
+      "path": "plugins/voice-native/KowVoiceService.java",
+      "sha256": "0f3ffe47a88239cc7963e821d67ca4ea331bc366e8314692062d8f9ba19f9a0c",
+      "bytes": 3806
+    },
+    {
+      "path": "plugins/with-ios-launch.cjs",
+      "sha256": "da4076f24a8c370383b34c54617d76f28af26b3c96385a70c413d2ee87bd07b7",
+      "bytes": 524
+    },
+    {
+      "path": "plugins/with-ios-scene.cjs",
+      "sha256": "64e13f325d6695a3b96747377ab89e06ec2b46fe42c5df40f9516d142e5c5943",
+      "bytes": 1763
+    },
+    {
+      "path": "plugins/with-ios-splash.cjs",
+      "sha256": "6f41cdaa3fdf6cd78bd2c9f3fc16971e7f15828f232076085435f54a66eef88c",
+      "bytes": 2547
+    },
+    {
+      "path": "plugins/with-ios-voice-safety.cjs",
+      "sha256": "f3c29f937c335c879ba4e4d0512a49d210f9daa291345bf19b79214ec3ba685d",
+      "bytes": 10748
+    },
+    {
+      "path": "plugins/with-voice-service.cjs",
+      "sha256": "f434fa555766a46583c251748b5c959091fc44ce7f07020e7cb45d0a2b67542b",
+      "bytes": 2304
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "fa8fdb70aa434085c6422b5a392e52f3f839db367e3b56ecedeb0d83b5e2ed6e",
+      "bytes": 280050
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "892ec4d2b874dcc5be326b39b952739dd580105c9afc8e38b6f340ba66554de0",
+      "bytes": 79
+    },
+    {
+      "path": "scripts/audit-ios-generation.cjs",
+      "sha256": "d0be61ae3f187e54ca9d6d67d11bebbf3aa7c40d33395eb03afdaa5020a61697",
+      "bytes": 2486
+    },
+    {
+      "path": "scripts/package-recovery.mjs",
+      "sha256": "2f803593200a8454cbe1f7e9197487151f417a56d57800ff25cdf394582751e5",
+      "bytes": 1939
+    },
+    {
+      "path": "scripts/test-native-lease.mjs",
+      "sha256": "fe63faa200eb74fbba292e744fb2f755ac8f2c6345a72350645ba941974425f3",
+      "bytes": 2714
+    },
+    {
+      "path": "scripts/verify-ios-launch.cjs",
+      "sha256": "ff17060cab33e596c8ae3745cdffb03eda7fc2fb44b7e22ed91b8c8dcd77b126",
+      "bytes": 480
+    },
+    {
+      "path": "scripts/verify-source.mjs",
+      "sha256": "64a122833670018b0ea62a6077e5af836374bb200172178339ce013a060ed893",
+      "bytes": 1877
+    },
+    {
+      "path": "tests/app-cleanup.test.mjs",
+      "sha256": "f5d1da87c1d39e799862c01f03ff33b7163f2fe3713beaa4996e400bb1f01930",
+      "bytes": 7206
+    },
+    {
+      "path": "tests/app-session-adapter.test.mjs",
+      "sha256": "49032704729af7f2b9db8604d80baff633ec1e92f487d97b164366429f8ce508",
+      "bytes": 11943
+    },
+    {
+      "path": "tests/git-builder-regression.test.mjs",
+      "sha256": "5164f0f0057d5e1bca22ef008b1b12c419919cae2f2aaa267d77e97bdbfbf147",
+      "bytes": 1785
+    },
+    {
+      "path": "tests/ios-launch.test.mjs",
+      "sha256": "e3cbf9242364fabe973ae71d4cd8ed61b9d4b38ff2442c8fade8b70b2c00e403",
+      "bytes": 7577
+    },
+    {
+      "path": "tests/ios-native-patch.test.mjs",
+      "sha256": "c2dd09da42e08fb14e222feb83aaff48f34a0954aa13f270094de09a17f5d70d",
+      "bytes": 9039
+    },
+    {
+      "path": "tests/ios-native-wrapper.test.mjs",
+      "sha256": "5da0f223075c74f98113b0e364f95a7e7d23e8ab6c53b829cd513f6d7722f028",
+      "bytes": 6624
+    },
+    {
+      "path": "tests/ios-session.test.mjs",
+      "sha256": "e251241db63ff63e44b05e451a8ba62505d71363d4e175727c046ac057355cc0",
+      "bytes": 7416
+    },
+    {
+      "path": "tests/native/kow_lease_test.c",
+      "sha256": "d13f92428f7c7a392bdb7a8b6fde69bb35c6cbfa22ffee1975796844ca372c20",
+      "bytes": 3636
+    },
+    {
+      "path": "tests/v2-continuity.test.mjs",
+      "sha256": "3c5fbb4cba3025d920f70763973153f97c7ef806af24e1243892a7d506391e80",
+      "bytes": 2549
+    },
+    {
+      "path": "tests/voice-core.test.mjs",
+      "sha256": "709f1de6241784e6883bc2a5028c4579c4c8e4c2648488ae6a5b18ee1f41d465",
+      "bytes": 13750
+    },
+    {
+      "path": "tests/voice-recovery.test.mjs",
+      "sha256": "f411eb1f5dae8bf51c62ceb4f3d5d21abd86fb10af1424c4da369089adb081d4",
+      "bytes": 3513
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "e76df4d51c6343d4d91336634b58cc8d834e3935bf12b867dcf8a4c11c5dd071",
+      "bytes": 405
+    },
+    {
+      "path": "voice-core.mjs",
+      "sha256": "93fa1c281e81ae6b07b4a6e2ad63364439557dcc09041c89b603a7713146aa39",
+      "bytes": 4588
+    },
+    {
+      "path": "voice-recovery.mjs",
+      "sha256": "41f82167bf02d876b62225cef1ac8f29bf83775ed0171dcbce5522c9d1bd4e48",
+      "bytes": 1917
+    },
+    {
+      "path": "voice-v2.mjs",
+      "sha256": "e8e4a855983c00597efee5f5ff68a112013d009f3e0b5026834850159bd2c4a8",
+      "bytes": 1885
+    },
+    {
+      "path": "build-info.json",
+      "sha256": "3aa1287853181d457ea10be01910cf39728fcba7f2f4cb3e35a1c6078e7bde63",
+      "bytes": 212
+    }
+  ]
+}

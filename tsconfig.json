@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2022",
+    "types": ["react"]
+  },
+  "include": ["App.js", "voice-core.mjs", "ios-session-core.mjs", "voice-recovery.mjs", "ios-native.js", "background.js", "index.js"]
+}

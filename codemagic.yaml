@@ -1,0 +1,130 @@
+# KOW Voice iOS -> TestFlight. Setup guide: CODEMAGIC.md
+# No `triggering` section on purpose: builds only start manually from the Codemagic UI.
+workflows:
+  ios-testflight:
+    name: KOW Voice iOS - TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      # Must equal the API key name in Team integrations > Developer Portal.
+      app_store_connect: KOW_ASC_KEY
+    environment:
+      xcode: 26.6
+      node: 22.23.1
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: kow-voice.chillscripts.net
+      vars:
+        BUNDLE_ID: kow-voice.chillscripts.net
+        XCODE_WORKSPACE: ios/KOWVoice.xcworkspace
+        XCODE_PROJECT: ios/KOWVoice.xcodeproj
+        XCODE_SCHEME: KOWVoice
+        PNPM_VERSION: 11.25.0
+        EXPO_NO_TELEMETRY: "1"
+    cache:
+      cache_paths:
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Verify source checksums
+        script: node scripts/verify-source.mjs
+
+      - name: Install dependencies
+        script: |
+          set -euo pipefail
+          npm install --global "pnpm@$PNPM_VERSION"
+          pnpm install --frozen-lockfile
+
+      - name: Test, typecheck, lint
+        script: |
+          set -euo pipefail
+          node --test tests/*.test.mjs
+          node node_modules/typescript/bin/tsc --noEmit
+          node node_modules/eslint/bin/eslint.js .
+          node scripts/test-native-lease.mjs
+
+      - name: Set next build number
+        script: |
+          set -euo pipefail
+          VERSION=$(node -p 'require("./app.json").expo.version')
+          # APP_STORE_APPLE_ID is optional; by default the app is found by bundle ID.
+          APP_ID="${APP_STORE_APPLE_ID:-}"
+          if [ -z "$APP_ID" ]; then
+            app-store-connect apps list --bundle-id-identifier "$BUNDLE_ID" \
+              --strict-match-identifier --json > /tmp/kow-apps.json
+            APP_ID=$(node -p 'const a = JSON.parse(require("fs").readFileSync("/tmp/kow-apps.json", "utf8")); a.length === 1 ? a[0].id : ""')
+          fi
+          if ! [[ "$APP_ID" =~ ^[0-9]+$ ]]; then
+            echo "App $BUNDLE_ID not found in App Store Connect with this API key." >&2
+            exit 1
+          fi
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_ID" \
+            --platform IOS --pre-release-version "$VERSION")
+          LATEST="${LATEST:-0}"
+          if ! [[ "$LATEST" =~ ^[0-9]+$ ]]; then
+            echo "Unexpected TestFlight build number: $LATEST" >&2
+            exit 1
+          fi
+          BUILD=$(LATEST="$LATEST" node -e '
+            const fs = require("fs");
+            const config = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            const next = Math.max(Number(process.env.LATEST), Number(config.expo.ios.buildNumber)) + 1;
+            if (!Number.isSafeInteger(next)) throw Error("Invalid build number");
+            config.expo.ios.buildNumber = String(next);
+            fs.writeFileSync("app.json", JSON.stringify(config, null, 2) + "\n");
+            console.log(next);
+          ')
+          echo "KOW_VERSION=$VERSION" >> "$CM_ENV"
+          echo "KOW_BUILD=$BUILD" >> "$CM_ENV"
+          echo "Building $VERSION ($BUILD); latest on TestFlight for this version: $LATEST"
+
+      - name: Generate iOS project
+        script: |
+          set -euo pipefail
+          node node_modules/expo/bin/cli prebuild --platform ios --no-install
+          node scripts/verify-ios-launch.cjs
+
+      - name: Install CocoaPods
+        script: cd ios && pod install
+
+      - name: Apply signing profiles
+        script: xcode-project use-profiles --project "$XCODE_PROJECT"
+
+      - name: Build signed IPA
+        script: |
+          xcode-project build-ipa \
+            --workspace "$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME" \
+            --config Release
+
+      - name: Verify IPA before upload
+        script: |
+          set -euo pipefail
+          shopt -s nullglob
+          ipas=(build/ios/ipa/*.ipa)
+          if [ "${#ipas[@]}" -ne 1 ]; then
+            echo "Expected exactly one IPA, found ${#ipas[@]}" >&2
+            exit 1
+          fi
+          unzip -p "${ipas[0]}" 'Payload/*.app/Info.plist' > /tmp/kow-info.plist
+          check() {
+            local actual
+            actual=$(/usr/libexec/PlistBuddy -c "Print :$1" /tmp/kow-info.plist)
+            if [ "$actual" != "$2" ]; then
+              echo "$1 is $actual, expected $2" >&2
+              exit 1
+            fi
+          }
+          check CFBundleIdentifier "$BUNDLE_ID"
+          check CFBundleShortVersionString "$KOW_VERSION"
+          check CFBundleVersion "$KOW_BUILD"
+          echo "IPA OK: $BUNDLE_ID $KOW_VERSION ($KOW_BUILD)"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        # Uploads the IPA to TestFlight. Internal testers need no Apple review.
+        auth: integration
+        # Set to true (and add beta_groups) to send builds to external testers via beta review.
+        submit_to_testflight: false
