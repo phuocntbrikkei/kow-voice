@@ -32,8 +32,8 @@ workflows:
       - name: Install dependencies
         script: |
           set -euo pipefail
-          npm install --global "pnpm@$PNPM_VERSION"
-          pnpm install --frozen-lockfile
+          # Run pnpm through npx: the build image already ships its own pnpm/pnpx files.
+          npx --yes "pnpm@$PNPM_VERSION" install --frozen-lockfile
 
       - name: Test, typecheck, lint
         script: |
